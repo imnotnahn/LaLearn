@@ -1,0 +1,17 @@
+# Keep kotlinx.serialization & Room entities for release R8 minification
+-keepattributes *Annotation*, InnerClasses
+-dontnote kotlinx.serialization.AnnotationsKt
+
+-keepclassmembers class kotlinx.serialization.json.** {
+    *** Companion;
+}
+-keepclasseswithmembers class kotlinx.serialization.json.** {
+    kotlinx.serialization.KSerializer serializer(...);
+}
+-keep,includedescriptorclasses class com.example.learning.data.**$$serializer { *; }
+-keepclassmembers class com.example.learning.data.** {
+    *** Companion;
+}
+-keepclasseswithmembers class com.example.learning.data.** {
+    kotlinx.serialization.KSerializer serializer(...);
+}

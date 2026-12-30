@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LaLearn</string>
+
+    <!-- Tabs -->
+    <string name="tab_today">Hôm nay</string>
+    <string name="tab_library">Thư viện</string>
+    <string name="tab_search">Tra từ</string>
+    <string name="tab_progress">Tiến độ</string>
+
+    <!-- Languages -->
+    <string name="lang_en">Tiếng Anh</string>
+    <string name="lang_zh">Tiếng Trung</string>
+    <string name="lang_ja">Tiếng Nhật</string>
+    <string name="lang_en_short">Anh</string>
+    <string name="lang_zh_short">Trung</string>
+    <string name="lang_ja_short">Nhật</string>
+
+    <!-- Today screen -->
+    <string name="today_goal_done">Đã đạt mục tiêu hôm nay (%1$d/%2$d XP)</string>
+    <string name="today_goal_remaining">Còn %1$d XP để giữ chuỗi %2$d ngày</string>
+    <string name="today_goal_start">Mục tiêu hôm nay: %1$d XP</string>
+    <string name="cta_review_due">Ôn %1$d thẻ đến hạn</string>
+    <string name="cta_learn_new">Học %1$d từ mới · %2$s</string>
+    <string name="cta_practice_mistakes">Chữa %1$d lỗi sai</string>
+    <string name="section_week_streak">7 ngày qua</string>
+    <string name="streak_days_count">%1$d ngày liên tiếp</string>
+    <string name="streak_freeze_count">%1$d đóng băng</string>
+    <string name="section_active_courses">Khoá đang học</string>
+    <string name="section_word_of_day">Từ của ngày</string>
+    <string name="course_progress_summary">%1$d / %2$d từ thuộc</string>
+    <string name="course_due_badge">%1$d đến hạn</string>
+    <string name="action_learn_more">Học</string>
+    <string name="action_choose_mode">Chọn kiểu luyện</string>
+    <string name="action_change_level">Chọn cấp độ</string>
+    <string name="badge_active_level">Đang học</string>
+    <string name="heatmap_less">Ít</string>
+    <string name="heatmap_more">Nhiều</string>
+
+    <!-- Study modes -->
+    <string name="mode_flashcard">Lật thẻ</string>
+    <string name="mode_choice">Chọn nghĩa</string>
+    <string name="mode_reverse">Nghĩa sang từ</string>
+    <string name="mode_typing">Gõ đáp án</string>
+    <string name="mode_listening">Nghe chọn từ</string>
+    <string name="mode_tone">Luyện thanh điệu</string>
+    <string name="mode_matching">Ghép cặp</string>
+    <string name="mode_mistakes">Sổ lỗi sai</string>
+
+    <!-- Study session -->
+    <string name="study_reveal">Hiện đáp án</string>
+    <string name="study_rate_again">Quên</string>
+    <string name="study_rate_hard">Khó</string>
+    <string name="study_rate_good">Được</string>
+    <string name="study_rate_easy">Dễ</string>
+    <string name="study_check_answer">Kiểm tra</string>
+    <string name="study_next">Tiếp theo</string>
+    <string name="study_skip_reveal">Xem đáp án</string>
+    <string name="study_listen">Nghe phát âm</string>
+    <string name="study_typing_hint_zh">Nhập pinyin (vd: hao3 → hǎo) hoặc chữ Hán</string>
+    <string name="study_typing_hint_ja">Nhập romaji (tự đổi sang kana) hoặc chữ Nhật</string>
+    <string name="study_typing_hint_en">Nhập từ tiếng Anh</string>
+    <string name="study_tone_prompt">Nghe và chọn thanh điệu cho từng âm tiết</string>
+    <string name="study_correct">Chính xác</string>
+    <string name="study_incorrect">Chưa đúng — đáp án: %1$s</string>
+    <string name="study_exit_title">Dừng phiên học?</string>
+    <string name="study_exit_body">Các thẻ đã trả lời đã được lưu. Bạn vẫn còn %1$d thẻ trong phiên này.</string>
+    <string name="study_exit_confirm">Thoát phiên</string>
+    <string name="study_exit_stay">Học tiếp</string>
+    <string name="study_complete_title">Hoàn thành phiên học</string>
+    <string name="study_complete_summary">%1$d thẻ · %2$d%% chính xác · +%3$d XP</string>
+    <string name="study_complete_perfect">Không sai câu nào (+20%% XP thưởng)</string>
+    <string name="study_done_button">Về trang Hôm nay</string>
+    <string name="study_empty_title">Chưa có thẻ nào sẵn sàng</string>
+    <string name="study_empty_body">Hãy chọn một cấp học trong Thư viện để bắt đầu học từ mới.</string>
+    <string name="study_mastered_seal">Đã đóng triện thuộc</string>
+    <string name="study_matching_hint">Chạm một từ và nghĩa tương ứng</string>
+    <string name="study_matching_time">%1$d giây</string>
+
+    <!-- Library & Detail -->
+    <string name="library_title">Thư viện từ vựng</string>
+    <string name="library_all_words">%1$d từ</string>
+    <string name="library_starred">Đã đánh dấu sao</string>
+    <string name="library_mistakes">Sổ lỗi sai</string>
+    <string name="library_filter_all">Tất cả</string>
+    <string name="library_filter_new">Chưa học</string>
+    <string name="library_filter_learning">Đang học</string>
+    <string name="library_filter_mastered">Đã thuộc</string>
+    <string name="library_study_level">Học cấp này</string>
+    <string name="detail_primary_meaning">Nghĩa chính</string>
+    <string name="detail_all_senses">Chi tiết nghĩa (Việt · Anh)</string>
+    <string name="detail_traditional">Phồn thể</string>
+    <string name="detail_radical">Bộ thủ</string>
+    <string name="detail_classifiers">Lượng từ</string>
+    <string name="detail_other_readings">Cách đọc &amp; nghĩa khác</string>
+    <string name="detail_cross_lang">Từ chung chữ Hán</string>
+    <string name="detail_stroke_order">Thứ tự nét viết</string>
+    <string name="detail_practice_writing">Tập viết</string>
+    <string name="detail_note_label">Ghi chú cá nhân</string>
+    <string name="detail_note_placeholder">Thêm ví dụ, mẹo nhớ…</string>
+    <string name="detail_save_note">Lưu ghi chú</string>
+    <string name="detail_report_wrong">Báo nghĩa sai</string>
+    <string name="detail_reported_wrong">Đã đánh dấu cần soát nghĩa</string>
+    <string name="detail_star">Đánh dấu sao</string>
+    <string name="detail_unstar">Bỏ đánh dấu sao</string>
+    <string name="detail_tts_missing">Máy chưa cài giọng đọc cho ngôn ngữ này. Mở Cài đặt hệ thống → Chuyển văn bản thành giọng nói để tải gói giọng.</string>
+    <string name="detail_open_tts_settings">Mở cài đặt giọng đọc</string>
+
+    <!-- Search -->
+    <string name="search_placeholder">Tra chữ Hán, pinyin, nghĩa Việt hoặc Anh…</string>
+    <string name="search_empty_prompt">Nhập chữ Hán, pinyin (vd: zhuozi), nghĩa tiếng Việt không dấu hoặc tiếng Anh.</string>
+    <string name="search_no_results">Không tìm thấy từ nào khớp với "%1$s".</string>
+    <string name="search_all_langs">Cả 3 ngôn ngữ</string>
+
+    <!-- Progress & Settings -->
+    <string name="progress_title">Tiến độ</string>
+    <string name="progress_heatmap_title">Hoạt động 16 tuần qua</string>
+    <string name="progress_forecast_title">Dự báo ôn tập 7 ngày tới</string>
+    <string name="progress_seals_title">Bộ triện cấp độ</string>
+    <string name="progress_achievements_title">Thành tích</string>
+    <string name="progress_records_title">Kỷ lục cá nhân</string>
+    <string name="record_best_streak">Chuỗi dài nhất</string>
+    <string name="record_best_day_xp">Ngày nhiều XP nhất</string>
+    <string name="record_total_mastered">Tổng từ đã thuộc</string>
+    <string name="record_total_reviews">Tổng lượt ôn</string>
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_daily_goal">Mục tiêu mỗi ngày (XP)</string>
+    <string name="settings_new_per_day">Từ mới mỗi phiên</string>
+    <string name="settings_theme">Giao diện</string>
+    <string name="settings_theme_system">Theo hệ thống</string>
+    <string name="settings_theme_light">Sáng</string>
+    <string name="settings_theme_dark">Tối</string>
+    <string name="settings_language">Ngôn ngữ giao diện</string>
+    <string name="settings_lang_vi">Tiếng Việt</string>
+    <string name="settings_lang_en">English</string>
+    <string name="settings_notifications">Nhắc nhở học tập</string>
+    <string name="settings_reminder_time">Giờ nhắc hằng ngày</string>
+    <string name="settings_streak_alert">Cảnh báo sắp mất chuỗi (21:00)</string>
+    <string name="settings_weekly_summary">Tổng kết Chủ nhật (20:00)</string>
+    <string name="settings_backup_section">Sao lưu &amp; dữ liệu</string>
+    <string name="settings_export_backup">Xuất tiến độ (JSON)</string>
+    <string name="settings_import_backup">Khôi phục từ file JSON</string>
+    <string name="settings_export_reports">Xuất danh sách từ báo nghĩa sai</string>
+    <string name="backup_export_ok">Đã lưu bản sao lưu tiến độ</string>
+    <string name="backup_import_ok">Đã khôi phục tiến độ thành công</string>
+    <string name="backup_error">Không thể đọc hoặc ghi file: %1$s</string>
+    <string name="ota_section_title">Cập nhật ứng dụng (OTA)</string>
+    <string name="ota_check_action">Kiểm tra cập nhật</string>
+    <string name="ota_checking">Đang kiểm tra phiên bản mới…</string>
+    <string name="ota_current_version">Phiên bản hiện tại: v%1$s</string>
+    <string name="ota_up_to_date">Bạn đang dùng phiên bản mới nhất (v%1$s)</string>
+    <string name="ota_check_error">Không kiểm tra được cập nhật: %1$s</string>
+    <string name="ota_update_title">Có phiên bản mới v%1$s</string>
+    <string name="ota_download_install">Tải và cài đặt</string>
+    <string name="ota_downloading">Đang tải bản cập nhật… %1$d%%</string>
+    <string name="ota_install_now">Cài đặt ngay</string>
+    <string name="ota_permission_hint">Cần cấp quyền cài đặt ứng dụng từ nguồn này để tiếp tục.</string>
+    <string name="ota_open_permission">Cấp quyền cài đặt</string>
+    <string name="ota_download_error">Tải thất bại: %1$s</string>
+
+    <!-- Notifications & Widget -->
+    <string name="notif_channel_daily">Nhắc học hằng ngày</string>
+    <string name="notif_channel_streak">Cảnh báo chuỗi ngày</string>
+    <string name="notif_channel_weekly">Tổng kết tuần</string>
+    <string name="notif_daily_title">Đến giờ ôn từ</string>
+    <string name="notif_daily_body">Bạn còn %1$d thẻ đến hạn và %2$d XP để đạt mục tiêu hôm nay.</string>
+    <string name="notif_streak_title">Sắp mất chuỗi %1$d ngày</string>
+    <string name="notif_streak_body">Ôn nhanh vài thẻ trước 4:00 sáng để giữ chuỗi.</string>
+    <string name="notif_streak_action">Ôn 5 thẻ nhanh</string>
+    <string name="notif_weekly_title">Tổng kết tuần qua</string>
+    <string name="notif_weekly_body">Tuần này bạn ôn %1$d lượt (%2$d%% đúng) và ghi %3$d XP.</string>
+    <string name="notif_permission_title">Bật nhắc học hằng ngày?</string>
+    <string name="notif_permission_body">App chỉ nhắc khi bạn chưa đạt mục tiêu trong ngày và cảnh báo nếu chuỗi sắp đứt.</string>
+    <string name="notif_permission_allow">Cho phép thông báo</string>
+    <string name="notif_permission_later">Để sau</string>
+    <string name="widget_description">Hiển thị từ của ngày, số thẻ đến hạn và chuỗi ngày học.</string>
+    <string name="widget_due_label">%1$d thẻ đến hạn</string>
+    <string name="widget_streak_label">Chuỗi %1$d ngày</string>
+
+    <!-- Stroke order -->
+    <string name="stroke_play">Chạy nét</string>
+    <string name="stroke_pause">Tạm dừng</string>
+    <string name="stroke_reset">Viết lại</string>
+    <string name="stroke_progress">Nét %1$d / %2$d</string>
+    <string name="stroke_done">Hoàn thành chữ %1$s</string>
+    <string name="stroke_try_again">Vẽ theo hướng nét gợi ý</string>
+
+    <!-- Common -->
+    <string name="action_back">Quay lại</string>
+    <string name="action_close">Đóng</string>
+    <string name="action_retry">Thử lại</string>
+    <string name="action_cancel">Huỷ</string>
+    <string name="error_db_load">Không thể mở cơ sở dữ liệu từ vựng (%1$s).</string>
+</resources>

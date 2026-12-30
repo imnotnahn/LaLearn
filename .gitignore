@@ -1,0 +1,54 @@
+# Gradle & Kotlin build outputs
+.gradle/
+.kotlin/
+build/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local environment & IDE
+local.properties
+*.iml
+.idea/
+.vscode/
+
+# Signing keys & release secrets (OTA / local signing)
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+.env
+*.env
+
+# Compiled packages
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local notes & editor tooling
+README.internal.md
+.agents/
+.claude/
+.cursor/
+.gemini/
+.unslop-anything/
+
+# Upstream dictionary repo & heavy intermediate build artifacts
+/resources/
+/tools/out/
+/tools/data/graphics.txt
+/tools/data/words_ordered.json
+/tools/data/to_translate_*.txt
+/tools/data/vi_cache.json
+__pycache__/
+*.pyc
+
+# Keep bundled app vocabulary database tracked
+!app/src/main/assets/vocab.db
