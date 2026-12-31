@@ -29,6 +29,7 @@
     <string name="section_active_courses">Active courses</string>
     <string name="section_word_of_day">Word of the day</string>
     <string name="course_progress_summary">%1$d / %2$d mastered</string>
+    <string name="course_progress_learned">%1$d / %2$d learned · %3$d mastered</string>
     <string name="course_due_badge">%1$d due</string>
     <string name="action_learn_more">Study</string>
     <string name="action_choose_mode">Practice mode</string>
@@ -76,6 +77,7 @@
     <string name="study_mastered_seal">Mastery seal stamped</string>
     <string name="study_matching_hint">Tap a word and its matching meaning</string>
     <string name="study_matching_time">%1$ds</string>
+    <string name="study_char_count">%1$d Hanzi</string>
 
     <!-- Library & Detail -->
     <string name="library_title">Vocabulary library</string>
@@ -122,6 +124,7 @@
     <string name="record_best_streak">Longest streak</string>
     <string name="record_best_day_xp">Highest XP day</string>
     <string name="record_total_mastered">Total mastered</string>
+    <string name="record_total_learned">Words learned (%1$d mastered)</string>
     <string name="record_total_reviews">Total reviews</string>
     <string name="settings_title">Settings</string>
     <string name="settings_daily_goal">Daily goal (XP)</string>

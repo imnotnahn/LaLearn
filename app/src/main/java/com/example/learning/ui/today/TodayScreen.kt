@@ -60,6 +60,7 @@ import com.example.learning.data.StudyMode
 import com.example.learning.data.UserSettings
 import com.example.learning.data.Word
 import com.example.learning.domain.StreakCalculator
+import com.example.learning.ui.components.DualProgressBar
 import com.example.learning.ui.components.WeekInkStrip
 import com.example.learning.ui.theme.LocalExtendedColors
 import kotlinx.coroutines.launch
@@ -371,19 +372,15 @@ fun TodayScreen(
                     }
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        text = stringResource(R.string.course_progress_summary, activeMastered, activeTotal) +
-                            if (activeLearned > activeMastered) " · +${activeLearned - activeMastered}" else "",
+                        text = stringResource(R.string.course_progress_learned, activeLearned, activeTotal, activeMastered),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Spacer(Modifier.height(8.dp))
-                    LinearProgressIndicator(
-                        progress = { if (activeTotal == 0) 0f else activeMastered.toFloat() / activeTotal },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(5.dp)
-                            .clip(RoundedCornerShape(3.dp)),
-                        trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                    DualProgressBar(
+                        learnedFraction = if (activeTotal == 0) 0f else activeLearned.toFloat() / activeTotal,
+                        masteredFraction = if (activeTotal == 0) 0f else activeMastered.toFloat() / activeTotal,
+                        height = 6.dp,
                     )
                 }
             }

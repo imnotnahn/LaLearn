@@ -55,6 +55,7 @@ import com.example.learning.data.Lang
 import com.example.learning.data.StudyMode
 import com.example.learning.data.UserSettings
 import com.example.learning.data.Word
+import com.example.learning.ui.components.DualProgressBar
 import com.example.learning.ui.components.SealStamp
 import com.example.learning.ui.today.StudyRequest
 import kotlinx.coroutines.launch
@@ -137,19 +138,15 @@ fun LibraryScreen(
                 supportingContent = {
                     Column {
                         Text(
-                            text = stringResource(R.string.course_progress_summary, mastered, total) +
-                                if (learned > mastered) " · +${learned - mastered}" else "",
+                            text = stringResource(R.string.course_progress_learned, learned, total, mastered),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         Spacer(Modifier.height(6.dp))
-                        LinearProgressIndicator(
-                            progress = { if (total == 0) 0f else mastered.toFloat() / total },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(4.dp)
-                                .clip(RoundedCornerShape(2.dp)),
-                            trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        DualProgressBar(
+                            learnedFraction = if (total == 0) 0f else learned.toFloat() / total,
+                            masteredFraction = if (total == 0) 0f else mastered.toFloat() / total,
+                            height = 5.dp,
                         )
                     }
                 },

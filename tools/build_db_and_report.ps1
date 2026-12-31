@@ -1,4 +1,4 @@
-param([switch]$SkipReport)
+﻿param([switch]$SkipReport)
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $ErrorActionPreference = "Stop"
 
@@ -485,7 +485,7 @@ public class VocabBuilder {
             SqliteNative.Exec(db, @"
                 PRAGMA synchronous = OFF;
                 PRAGMA journal_mode = MEMORY;
-                PRAGMA user_version = 4;
+                PRAGMA user_version = 5;
                 CREATE TABLE word (
                     id INTEGER PRIMARY KEY, uid TEXT NOT NULL, lang TEXT NOT NULL, level INTEGER NOT NULL,
                     ord INTEGER NOT NULL, headword TEXT NOT NULL, reading TEXT NOT NULL, roman TEXT NOT NULL,
@@ -545,7 +545,7 @@ public class VocabBuilder {
             }
             SqliteNative.sqlite3_finalize(hStmt);
 
-            SqliteNative.Exec(db, "INSERT INTO meta VALUES ('version', '4'); COMMIT; VACUUM;");
+            SqliteNative.Exec(db, "INSERT INTO meta VALUES ('version', '5'); COMMIT; VACUUM;");
 
             // Verify invariants!
             IntPtr vStmt;
@@ -583,11 +583,11 @@ public class VocabBuilder {
         File.Move(tmpDb, dbPath);
 
         double sizeMb = new FileInfo(dbPath).Length / 1e6;
-        Console.WriteLine(string.Format("Built vocab.db v4: {0:F2} MB", sizeMb));
+        Console.WriteLine(string.Format("Built vocab.db v5: {0:F2} MB", sizeMb));
 
         // Write data_report.md
         var dr = new StringBuilder();
-        dr.AppendLine("# HSK 3.0 (newest) Build Report (v4 Bilingual)");
+        dr.AppendLine("# HSK 3.0 (newest) Build Report (v5 Bilingual)");
         dr.AppendLine();
         dr.AppendLine("- Total Chinese words: " + rows.Count);
         dr.AppendLine("- Vietnamese concise + full bilingual sense coverage: " + rows.Count + "/" + rows.Count);

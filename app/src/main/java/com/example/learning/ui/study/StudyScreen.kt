@@ -60,8 +60,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.learning.AppContainer
 import com.example.learning.R
@@ -139,17 +141,24 @@ fun StudyScreen(
                 container.repository.buildNewSession(lang, lvl, request.limit)
             }
         }
+        val finalQueue = if (request.mode == StudyMode.MATCHING) {
+            val seenMeanings = HashSet<String>()
+            loaded.filter { (w, _) -> seenMeanings.add(w.meaning.trim().lowercase()) }
+        } else {
+            loaded
+        }
         if (request.mode in setOf(StudyMode.CHOICE, StudyMode.REVERSE_CHOICE, StudyMode.LISTENING)) {
-            val map = HashMap<Long, List<Word>>(loaded.size)
-            for ((w, _) in loaded) {
-                val d = container.vocabDb.getDistractors(w, 3)
+            val avoidSameReading = request.mode == StudyMode.LISTENING
+            val map = HashMap<Long, List<Word>>(finalQueue.size)
+            for ((w, _) in finalQueue) {
+                val d = container.vocabDb.getDistractors(w, 3, avoidSameReading = avoidSameReading)
                 map[w.id] = (d + w).shuffled()
             }
             distractorsByWordId = map
         } else {
             distractorsByWordId = emptyMap()
         }
-        queue = loaded
+        queue = finalQueue
         currentIndex = 0
         cardShownAt = System.currentTimeMillis()
         loading = false
@@ -520,11 +529,29 @@ fun StudyScreen(
 
                                 when (request.mode) {
                                     StudyMode.REVERSE_CHOICE, StudyMode.TYPING -> {
+                                        val subHint = remember(word.id) { word.secondaryQuizHint() }
                                         Text(
                                             text = word.meaning,
                                             style = MaterialTheme.typography.headlineMedium,
                                             textAlign = TextAlign.Center,
                                         )
+                                        if (subHint.isNotBlank()) {
+                                            Spacer(Modifier.height(6.dp))
+                                            Text(
+                                                text = subHint,
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                textAlign = TextAlign.Center,
+                                            )
+                                        }
+                                        if (request.mode == StudyMode.TYPING) {
+                                            Spacer(Modifier.height(8.dp))
+                                            Text(
+                                                text = stringResource(R.string.study_char_count, word.headword.length),
+                                                style = MaterialTheme.typography.labelMedium,
+                                                color = MaterialTheme.colorScheme.primary,
+                                            )
+                                        }
                                     }
                                     StudyMode.LISTENING -> {
                                         FilledTonalButton(
@@ -562,6 +589,7 @@ fun StudyScreen(
                                 }
 
                                 if (request.mode == StudyMode.FLASHCARD && revealed) {
+                                    val subHint = remember(word.id) { word.secondaryQuizHint() }
                                     Spacer(Modifier.height(16.dp))
                                     Text(
                                         text = word.meaning,
@@ -569,11 +597,20 @@ fun StudyScreen(
                                         color = MaterialTheme.colorScheme.onSurface,
                                         textAlign = TextAlign.Center,
                                     )
+                                    if (subHint.isNotBlank()) {
+                                        Spacer(Modifier.height(4.dp))
+                                        Text(
+                                            text = subHint,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            textAlign = TextAlign.Center,
+                                        )
+                                    }
                                     if (word.meaningEn.isNotBlank() && word.meaningEn != word.meaning) {
                                         Spacer(Modifier.height(6.dp))
                                         Text(
                                             text = word.meaningEn,
-                                            style = MaterialTheme.typography.bodyMedium,
+                                            style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             textAlign = TextAlign.Center,
                                         )
@@ -668,15 +705,35 @@ fun StudyScreen(
                                             color = bg,
                                         ) {
                                             Box(
-                                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
                                                 contentAlignment = Alignment.CenterStart,
                                             ) {
-                                                val label = if (request.mode == StudyMode.CHOICE) {
-                                                    opt.meaning
+                                                if (request.mode == StudyMode.CHOICE) {
+                                                    val optHint = remember(opt.id) { opt.secondaryQuizHint(maxLength = 46) }
+                                                    Column {
+                                                        Text(
+                                                            text = opt.meaning,
+                                                            style = MaterialTheme.typography.bodyLarge,
+                                                            fontWeight = FontWeight.Medium,
+                                                            maxLines = 1,
+                                                            overflow = TextOverflow.Ellipsis,
+                                                        )
+                                                        if (optHint.isNotBlank()) {
+                                                            Text(
+                                                                text = optHint,
+                                                                style = MaterialTheme.typography.bodySmall,
+                                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                                maxLines = 1,
+                                                                overflow = TextOverflow.Ellipsis,
+                                                            )
+                                                        }
+                                                    }
                                                 } else {
-                                                    listOf(opt.headword, opt.reading).filter { it.isNotBlank() }.joinToString(" · ")
+                                                    val label = listOf(opt.headword, opt.reading)
+                                                        .filter { it.isNotBlank() }
+                                                        .joinToString(" · ")
+                                                    Text(label, style = MaterialTheme.typography.bodyLarge)
                                                 }
-                                                Text(label, style = MaterialTheme.typography.bodyLarge)
                                             }
                                         }
                                     }

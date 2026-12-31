@@ -80,6 +80,7 @@ fun ProgressScreen(
         StreakCalculator.compute(allStats, settings.dailyGoalXp)
     }
     val forecast = remember(allCards) { StreakCalculator.forecastNext7Days(allCards) }
+    val totalLearned = remember(allCards) { allCards.count { it.state != 0 } }
     val totalMastered = remember(allCards) { allCards.count { it.isMastered } }
     val bestDayXp = remember(allStats) { allStats.maxOfOrNull { it.xp } ?: 0 }
     val unlockedMap = remember(achievements) { achievements.associateBy { it.id } }
@@ -133,8 +134,8 @@ fun ProgressScreen(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     RecordTile(
-                        label = stringResource(R.string.record_total_mastered),
-                        value = "$totalMastered",
+                        label = stringResource(R.string.record_total_learned, totalMastered),
+                        value = "$totalLearned",
                         modifier = Modifier.weight(1f),
                     )
                     RecordTile(

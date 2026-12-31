@@ -127,37 +127,45 @@ class VocabDatabase(private val context: Context) {
             out
         }
 
-    suspend fun getDistractors(target: Word, count: Int = 3): List<Word> = withContext(Dispatchers.IO) {
+    suspend fun getDistractors(
+        target: Word,
+        count: Int = 3,
+        avoidSameReading: Boolean = false,
+    ): List<Word> = withContext(Dispatchers.IO) {
         val out = mutableListOf<Word>()
         val usedMeanings = mutableSetOf(target.meaning.trim().lowercase())
+        val targetReading = target.reading.trim().lowercase()
         val mainPos = target.pos.substringBefore(',')
         val sql = if (mainPos.isNotEmpty()) {
             "SELECT $WORD_COLS FROM word WHERE level = ? AND id != ? AND quiz = 1 AND pos LIKE ? ORDER BY RANDOM() LIMIT ?"
         } else {
             "SELECT $WORD_COLS FROM word WHERE level = ? AND id != ? AND quiz = 1 ORDER BY RANDOM() LIMIT ?"
         }
-        val fetchLimit = count * 3
+        val fetchLimit = count * 4
         val args = if (mainPos.isNotEmpty()) {
             arrayOf(target.level.toString(), target.id.toString(), "$mainPos%", fetchLimit.toString())
         } else {
             arrayOf(target.level.toString(), target.id.toString(), fetchLimit.toString())
         }
+        fun accepts(w: Word): Boolean {
+            if (out.any { it.id == w.id }) return false
+            if (avoidSameReading && w.reading.trim().lowercase() == targetReading) return false
+            return usedMeanings.add(w.meaning.trim().lowercase())
+        }
         open().rawQuery(sql, args).use { c ->
             while (c.moveToNext() && out.size < count) {
                 val w = c.toWord()
-                val key = w.meaning.trim().lowercase()
-                if (usedMeanings.add(key)) out.add(w)
+                if (accepts(w)) out.add(w)
             }
         }
         if (out.size < count) {
             open().rawQuery(
                 "SELECT $WORD_COLS FROM word WHERE level = ? AND id != ? AND quiz = 1 ORDER BY RANDOM() LIMIT ?",
-                arrayOf(target.level.toString(), target.id.toString(), (count * 4).toString()),
+                arrayOf(target.level.toString(), target.id.toString(), (count * 5).toString()),
             ).use { c ->
                 while (c.moveToNext() && out.size < count) {
                     val w = c.toWord()
-                    val key = w.meaning.trim().lowercase()
-                    if (out.none { it.id == w.id } && usedMeanings.add(key)) out.add(w)
+                    if (accepts(w)) out.add(w)
                 }
             }
         }
@@ -310,7 +318,7 @@ class VocabDatabase(private val context: Context) {
 
     companion object {
         const val DB_NAME = "vocab.db"
-        const val DB_VERSION = 4
+        const val DB_VERSION = 5
 
         private const val WORD_COLS =
             "id, uid, lang, level, ord, headword, reading, roman, pos, meaning, meaning_en, topic, detail, quiz, freq"

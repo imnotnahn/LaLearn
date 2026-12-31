@@ -49,6 +49,39 @@ data class Word(
     val levelLabel: String get() = lang.levelLabel(level)
 
     fun parseDetail(): WordDetail = WordDetail.parse(detailJson)
+
+    fun secondaryQuizHint(maxLength: Int = 56): String {
+        val senses = parseDetail().chineseSenses.firstOrNull()?.meaningsVi.orEmpty()
+        if (senses.isEmpty()) return ""
+        val primaryTokens = meaning.lowercase()
+            .split(',', ';', '/')
+            .map { it.replace(Regex("\\([^)]*\\)"), "").trim() }
+            .filter { it.isNotEmpty() }
+            .toSet()
+
+        val picked = mutableListOf<String>()
+        val seen = HashSet<String>(primaryTokens)
+        for (raw in senses) {
+            val cleaned = raw.replace(Regex("\\([^)]*\\)"), " ")
+                .replace(Regex("\\s+"), " ")
+                .trim(' ', ';', ',', '.')
+            if (cleaned.isEmpty() || cleaned.length > 36) continue
+            for (part in cleaned.split(';', ',')) {
+                val p = part.trim()
+                val key = p.lowercase()
+                if (p.length < 2 || p.length > 28) continue
+                if (key in seen) continue
+                if (primaryTokens.any { it == key || (it.length >= 3 && key == it) }) continue
+                val candidate = if (picked.isEmpty()) p else "${picked.joinToString(" · ")} · $p"
+                if (picked.isNotEmpty() && candidate.length > maxLength) break
+                picked.add(p)
+                seen.add(key)
+                if (picked.size == 3) break
+            }
+            if (picked.size == 3) break
+        }
+        return picked.joinToString(" · ")
+    }
 }
 
 data class ChineseSense(
